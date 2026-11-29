@@ -28,6 +28,11 @@ public class GradeBook {
         this.totalExpectedGrades = totalExpectedGrades;
     }
 
+    /**
+     * Добавляет информацию о завершенном семестре в зачетную книжку.
+     *
+     * @param semester добавляемый семестр
+     */
     public void addSemester(Semester semester) {
         if (semester == null) {
             throw new IllegalArgumentException("Семестр не может быть null");
@@ -43,6 +48,11 @@ public class GradeBook {
         this.qualificationWorkGrade = grade;
     }
 
+    /**
+     * Вычисляет текущий средний балл за все время обучения.
+     *
+     * @return средний балл (0.0, если оценок нет)
+     */
     public double getCurrentAverage() {
         return semesters.stream()
                 .flatMap(s -> s.getGrades().stream())
@@ -51,6 +61,12 @@ public class GradeBook {
                 .orElse(0.0);
     }
 
+    /**
+     * Проверяет возможность перевода с платной формы на бюджетную.
+     * Условие: отсутствие троек на экзаменах за последние две сессии.
+     *
+     * @return {@code true}, если перевод возможен
+     */
     public boolean canTransferToBudget() {
         if (!isPaidTuition) {
             return false;
@@ -84,7 +100,8 @@ public class GradeBook {
 
         List<Grade> allGrades = semesters.stream()
                 .flatMap(s -> s.getGrades().stream())
-                .filter(g -> g.getType() == ControlType.EXAM || g.getType() == ControlType.DIFF_PASS)
+                .filter(g -> g.getType() == ControlType.EXAM
+                        || g.getType() == ControlType.DIFF_PASS)
                 .collect(Collectors.toList());
 
         if (allGrades.isEmpty()) {
@@ -109,6 +126,12 @@ public class GradeBook {
         return (double) maxPossibleExcellent / totalExpectedGrades >= 0.75;
     }
 
+    /**
+     * Проверяет возможность получения повышенной стипендии в текущем семестре.
+     * Условие: отсутствие троек в текущем семестре и средний балл не ниже 4.5.
+     *
+     * @return {@code true}, если стипендия положена
+     */
     public boolean canGetIncreasedScholarship() {
         if (semesters.isEmpty()) {
             return false;
