@@ -2,6 +2,7 @@ package ru.nsu.asemenychev.task141;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.junit.jupiter.api.Test;
@@ -241,6 +242,25 @@ class GradeBookTest {
         GradeBook book = new GradeBook();
         book.addSemester(s1);
         book.addSemester(s2);
+
+        assertTrue(book.canGetRedDiploma());
+    }
+
+    @Test
+    void testAddNullSemesterThrowsException() {
+        GradeBook book = new GradeBook();
+        assertThrows(IllegalArgumentException.class, () -> book.addSemester(null));
+    }
+
+    @Test
+    void testExcellentRedDiplomaForecastWithoutVkr() {
+        // Прогноз: ВКР еще не защищена, но 100% отличных оценок
+        Semester s1 = new Semester(1);
+        s1.addGrade(new Grade("A", GradeValue.EXCELLENT, ControlType.EXAM));
+        s1.addGrade(new Grade("B", GradeValue.EXCELLENT, ControlType.EXAM));
+
+        GradeBook book = new GradeBook();
+        book.addSemester(s1);
 
         assertTrue(book.canGetRedDiploma());
     }
