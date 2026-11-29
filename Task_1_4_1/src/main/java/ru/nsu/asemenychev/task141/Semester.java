@@ -17,6 +17,9 @@ public class Semester {
      * @param number номер семестра
      */
     public Semester(int number) {
+        if (number <= 0) {
+            throw new IllegalArgumentException("Номер семестра должен быть положительным");
+        }
         this.number = number;
     }
 
@@ -26,6 +29,9 @@ public class Semester {
      * @param grade добавляемая оценка
      */
     public void addGrade(Grade grade) {
+        if (grade == null) {
+            throw new IllegalArgumentException("Оценка не может быть null");
+        }
         grades.add(grade);
     }
 

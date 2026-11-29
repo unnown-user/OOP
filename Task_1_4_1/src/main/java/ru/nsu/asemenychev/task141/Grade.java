@@ -56,6 +56,12 @@ public class Grade {
      * @param type    вид контроля
      */
     public Grade(String subject, GradeValue value, ControlType type) {
+        if (subject == null || subject.isBlank()) {
+            throw new IllegalArgumentException("Название предмета не может быть пустым");
+        }
+        if (value == null || type == null) {
+            throw new IllegalArgumentException("Оценка и тип контроля не могут быть null");
+        }
         this.value = value;
         this.subject = subject;
         this.type = type;

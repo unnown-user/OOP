@@ -12,9 +12,7 @@ import ru.nsu.asemenychev.task141.Grade.GradeValue;
 public class GradeBook {
 
     private final List<Semester> semesters = new ArrayList<>();
-    // Форма обучения: платная/бесплатная
-    private boolean isPaidTuition = true;  // По умолчанию платное
-    // Оценка за ВКР
+    private boolean isPaidTuition = true;
     private GradeValue qualificationWorkGrade = null;
 
     /**
@@ -23,6 +21,9 @@ public class GradeBook {
      * @param semester добавляемый семестр
      */
     public void addSemester(Semester semester) {
+        if (semester == null) {
+            throw new IllegalArgumentException("Семестр не может быть null");
+        }
         semesters.add(semester);
     }
 
@@ -65,18 +66,16 @@ public class GradeBook {
      */
     public boolean canTransferToBudget() {
         if (!isPaidTuition) {
-            return false;  // Уже на бюджете
+            return false;
         }
         if (semesters.isEmpty()) {
-            return true;  // Нет оценок -> нет троек
+            return true;
         }
 
-        // Последние 2 семестра
         List<Semester> lastTwo = semesters.stream()
                 .skip(Math.max(0, semesters.size() - 2))
                 .collect(Collectors.toList());
 
-        // Проверяем, что нет ни одной тройки на экзамене
         return lastTwo.stream()
                 .flatMap(s -> s.getGrades().stream())
                 .noneMatch(g -> g.getType() == ControlType.EXAM
@@ -102,12 +101,10 @@ public class GradeBook {
                 .flatMap(s -> s.getGrades().stream())
                 .collect(Collectors.toList());
 
-        // Если есть хоть одна тройка (или хуже) -> красный диплом невозможен
         if (allGrades.stream().anyMatch(g -> g.getValue().getVal() <= 3)) {
             return false;
         }
 
-        // Считаем проценты (учитываем только экзамены и диф. зачеты)
         List<Grade> gradedSubjects = allGrades.stream()
                 .filter(g -> g.getType() == ControlType.EXAM
                         || g.getType() == ControlType.DIFF_PASS)
@@ -141,17 +138,15 @@ public class GradeBook {
             return false;
         }
 
-        // Есть тройки (или хуже) -> стипендии нет
         if (currentGrades.stream().anyMatch(g -> g.getValue().getVal() <= 3)) {
             return false;
         }
 
-        // Средний балл текущего семестра
         double average = currentGrades.stream()
                 .mapToInt(g -> g.getValue().getVal())
                 .average()
                 .orElse(0.0);
 
-        return average >= 4.5;  // Стандартное требование для ПГАС
+        return average >= 4.5;
     }
 }
