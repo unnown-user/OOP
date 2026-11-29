@@ -17,20 +17,20 @@ class GradeBookTest {
 
     @Test
     void testAverageEmptySemesters() {
-        GradeBook book = new GradeBook();
+        GradeBook book = new GradeBook(10);
         assertEquals(0.0, book.getCurrentAverage());  // semesters.isEmpty()
     }
 
     @Test
     void testAverageEmptyGrades() {
-        GradeBook book = new GradeBook();
+        GradeBook book = new GradeBook(10);
         book.addSemester(new Semester(1));  // Семестр есть, но оценок нет
         assertEquals(0.0, book.getCurrentAverage());  // count == 0
     }
 
     @Test
     void testAverageCalculation() {
-        GradeBook book = new GradeBook();
+        GradeBook book = new GradeBook(10);
         Semester s1 = new Semester(1);
         s1.addGrade(new Grade("A", GradeValue.EXCELLENT, ControlType.EXAM));
         s1.addGrade(new Grade("B", GradeValue.GOOD, ControlType.EXAM));
@@ -45,20 +45,20 @@ class GradeBookTest {
 
     @Test
     void testTransferAlreadyBudget() {
-        GradeBook book = new GradeBook();
+        GradeBook book = new GradeBook(10);
         book.setPaidTuition(false);
         assertFalse(book.canTransferToBudget());  // !isPaidTuition
     }
 
     @Test
     void testTransferEmptyBook() {
-        GradeBook book = new GradeBook();  // По умолчанию платное
+        GradeBook book = new GradeBook(10);  // По умолчанию платное
         assertTrue(book.canTransferToBudget());  // semesters.isEmpty()
     }
 
     @Test
     void testTransferWithBadGradeOnExamInLastTwoSemesters() {
-        GradeBook book = new GradeBook();
+        GradeBook book = new GradeBook(10);
         Semester s1 = new Semester(1);
         s1.addGrade(new Grade("A", GradeValue.EXCELLENT, ControlType.EXAM));
         Semester s2 = new Semester(2);
@@ -72,7 +72,7 @@ class GradeBookTest {
 
     @Test
     void testTransferWithBadGradeOnCreditIsAllowed() {
-        GradeBook book = new GradeBook();
+        GradeBook book = new GradeBook(10);
         Semester s1 = new Semester(1);
         s1.addGrade(new Grade("A",
                 GradeValue.SATISFACTORY, ControlType.CREDIT));  // Тройка на зачете
@@ -82,7 +82,7 @@ class GradeBookTest {
 
     @Test
     void testTransferBadGradeWasThreeSemestersAgo() {
-        GradeBook book = new GradeBook();
+        GradeBook book = new GradeBook(10);
         Semester s1 = new Semester(1);
         s1.addGrade(new Grade("A",
                 GradeValue.SATISFACTORY, ControlType.EXAM));  // Тройка в 1 семестре
@@ -95,7 +95,7 @@ class GradeBookTest {
 
     @Test
     void testTransferOnlyOneSemesterWithBadGrade() {
-        GradeBook book = new GradeBook();
+        GradeBook book = new GradeBook(10);
         Semester s1 = new Semester(1);
         s1.addGrade(new Grade("A", GradeValue.SATISFACTORY, ControlType.EXAM));
         book.addSemester(s1);
@@ -109,13 +109,13 @@ class GradeBookTest {
 
     @Test
     void testRedDiplomaEmptyBook() {
-        GradeBook book = new GradeBook();
+        GradeBook book = new GradeBook(10);
         assertFalse(book.canGetRedDiploma());  // semesters.isEmpty()
     }
 
     @Test
     void testRedDiplomaBadVkr() {
-        GradeBook book = new GradeBook();
+        GradeBook book = new GradeBook(10);
         book.addSemester(new Semester(1));
         book.setQualificationWorkGrade(GradeValue.GOOD);
         assertFalse(book.canGetRedDiploma());  // ВКР != отлично
@@ -126,7 +126,7 @@ class GradeBookTest {
         Semester s1 = new Semester(1);
         s1.addGrade(new Grade("A", GradeValue.SATISFACTORY, ControlType.DIFF_PASS));
 
-        final GradeBook book = new GradeBook();
+        final GradeBook book = new GradeBook(10);
         book.addSemester(s1);
         book.setQualificationWorkGrade(GradeValue.EXCELLENT);
 
@@ -138,7 +138,7 @@ class GradeBookTest {
         Semester s1 = new Semester(1);
         s1.addGrade(new Grade("A", GradeValue.EXCELLENT, ControlType.CREDIT));
 
-        final GradeBook book = new GradeBook();
+        final GradeBook book = new GradeBook(10);
         book.addSemester(s1);
         book.setQualificationWorkGrade(GradeValue.EXCELLENT);
 
@@ -151,7 +151,7 @@ class GradeBookTest {
         s1.addGrade(new Grade("A", GradeValue.EXCELLENT, ControlType.EXAM));
         s1.addGrade(new Grade("B", GradeValue.GOOD, ControlType.EXAM));  // 1 из 2 -> 50%
 
-        final GradeBook book = new GradeBook();
+        final GradeBook book = new GradeBook(2);
         book.addSemester(s1);
         book.setQualificationWorkGrade(GradeValue.EXCELLENT);
 
@@ -166,7 +166,7 @@ class GradeBookTest {
         s1.addGrade(new Grade("C", GradeValue.EXCELLENT, ControlType.EXAM));
         s1.addGrade(new Grade("D", GradeValue.GOOD, ControlType.EXAM));  // 3 из 4 -> 75%
 
-        final GradeBook book = new GradeBook();
+        final GradeBook book = new GradeBook(4);
         book.addSemester(s1);
         book.setQualificationWorkGrade(GradeValue.EXCELLENT);
 
@@ -179,13 +179,13 @@ class GradeBookTest {
 
     @Test
     void testScholarshipEmptyBook() {
-        GradeBook book = new GradeBook();
+        GradeBook book = new GradeBook(10);
         assertFalse(book.canGetIncreasedScholarship());  // semesters.isEmpty()
     }
 
     @Test
     void testScholarshipLastSemesterEmpty() {
-        GradeBook book = new GradeBook();
+        GradeBook book = new GradeBook(10);
         book.addSemester(new Semester(1));  // Последний семестр пуст
         assertFalse(book.canGetIncreasedScholarship());  // currentSemester.getGrades().isEmpty()
     }
@@ -196,7 +196,7 @@ class GradeBookTest {
         s1.addGrade(new Grade("A", GradeValue.GOOD, ControlType.EXAM));
         s1.addGrade(new Grade("B", GradeValue.SATISFACTORY, ControlType.EXAM));  // Тройка
 
-        final GradeBook book = new GradeBook();
+        final GradeBook book = new GradeBook(10);
         book.addSemester(s1);
 
         assertFalse(book.canGetIncreasedScholarship());  // getVal <= 3
@@ -209,7 +209,7 @@ class GradeBookTest {
         s1.addGrade(new Grade("B", GradeValue.GOOD, ControlType.EXAM));
         s1.addGrade(new Grade("C", GradeValue.GOOD, ControlType.EXAM));  // 5+4+4 -> 4.33
 
-        final GradeBook book = new GradeBook();
+        final GradeBook book = new GradeBook(10);
         book.addSemester(s1);
 
         assertFalse(book.canGetIncreasedScholarship());  // < 4.5
@@ -222,7 +222,7 @@ class GradeBookTest {
         s1.addGrade(new Grade("B", GradeValue.EXCELLENT, ControlType.EXAM));
         s1.addGrade(new Grade("C", GradeValue.GOOD, ControlType.EXAM));  // 5+5+4 -> 4.66
 
-        final GradeBook book = new GradeBook();
+        final GradeBook book = new GradeBook(10);
         book.addSemester(s1);
 
         assertTrue(book.canGetIncreasedScholarship());  // >= 4.5
@@ -239,7 +239,7 @@ class GradeBookTest {
         Semester s2 = new Semester(2);
         s2.addGrade(new Grade("D", GradeValue.EXCELLENT, ControlType.EXAM)); // Стало 3 из 4 -> 75%
 
-        GradeBook book = new GradeBook();
+        GradeBook book = new GradeBook(4);
         book.addSemester(s1);
         book.addSemester(s2);
 
@@ -248,7 +248,7 @@ class GradeBookTest {
 
     @Test
     void testAddNullSemesterThrowsException() {
-        GradeBook book = new GradeBook();
+        GradeBook book = new GradeBook(10);
         assertThrows(IllegalArgumentException.class, () -> book.addSemester(null));
     }
 
@@ -259,7 +259,7 @@ class GradeBookTest {
         s1.addGrade(new Grade("A", GradeValue.EXCELLENT, ControlType.EXAM));
         s1.addGrade(new Grade("B", GradeValue.EXCELLENT, ControlType.EXAM));
 
-        GradeBook book = new GradeBook();
+        GradeBook book = new GradeBook(2);
         book.addSemester(s1);
 
         assertTrue(book.canGetRedDiploma());

@@ -14,8 +14,7 @@ public class Main {
      * @param args аргументы командной строки
      */
     public static void main(String[] args) {
-        GradeBook book = new GradeBook();
-
+        GradeBook book = new GradeBook(10);
         // 1 семестр
         Semester s1 = new Semester(1);
         s1.addGrade(new Grade("ТВиМС", GradeValue.EXCELLENT, ControlType.EXAM));
@@ -25,9 +24,8 @@ public class Main {
         // 2 семестр
         Semester s2 = new Semester(2);
         s2.addGrade(new Grade("Программирование на C++", GradeValue.EXCELLENT, ControlType.EXAM));
-        s1.addGrade(new Grade("ДУиТФКП", GradeValue.GOOD, ControlType.EXAM));
-        s2.addGrade(new Grade("Хаскель",
-                GradeValue.SATISFACTORY, ControlType.CREDIT)); // Зачет -> тройка допустима
+        s2.addGrade(new Grade("ДУиТФКП", GradeValue.GOOD, ControlType.EXAM));
+        s2.addGrade(new Grade("Хаскель", GradeValue.SATISFACTORY, ControlType.CREDIT));
         book.addSemester(s2);
 
         // 3 семестр (текущий)

@@ -14,12 +14,20 @@ public class GradeBook {
     private final List<Semester> semesters = new ArrayList<>();
     private boolean isPaidTuition = true;
     private GradeValue qualificationWorkGrade = null;
+    private final int totalExpectedGrades;
 
     /**
-     * Добавляет информацию о завершенном семестре.
+     * Создает зачетную книжку.
      *
-     * @param semester добавляемый семестр
+     * @param totalExpectedGrades общее количество оценок (экзаменов и дифзачетов) по учебному плану
      */
+    public GradeBook(int totalExpectedGrades) {
+        if (totalExpectedGrades <= 0) {
+            throw new IllegalArgumentException("Общее количество оценок должно быть положительным");
+        }
+        this.totalExpectedGrades = totalExpectedGrades;
+    }
+
     public void addSemester(Semester semester) {
         if (semester == null) {
             throw new IllegalArgumentException("Семестр не может быть null");
@@ -27,29 +35,14 @@ public class GradeBook {
         semesters.add(semester);
     }
 
-    /**
-     * Устанавливает текущую форму обучения.
-     *
-     * @param paid {@code true}, если обучение платное
-     */
     public void setPaidTuition(boolean paid) {
         this.isPaidTuition = paid;
     }
 
-    /**
-     * Устанавливает оценку за выпускную квалификационную работу (ВКР).
-     *
-     * @param grade оценка за ВКР
-     */
     public void setQualificationWorkGrade(GradeValue grade) {
         this.qualificationWorkGrade = grade;
     }
 
-    /**
-     * Вычисляет текущий средний балл за все время обучения.
-     *
-     * @return средний балл
-     */
     public double getCurrentAverage() {
         return semesters.stream()
                 .flatMap(s -> s.getGrades().stream())
@@ -58,12 +51,6 @@ public class GradeBook {
                 .orElse(0.0);
     }
 
-    /**
-     * Проверяет возможность перевода с платной формы на бюджетную.
-     * Условие: отсутствие троек на экзаменах за последние две сессии.
-     *
-     * @return {@code true}, если перевод возможен
-     */
     public boolean canTransferToBudget() {
         if (!isPaidTuition) {
             return false;
@@ -83,10 +70,8 @@ public class GradeBook {
     }
 
     /**
-     * Проверяет возможность получения красного диплома.
-     * Условия: 75% отличных оценок, отсутствие троек, ВКР на отлично.
-     *
-     * @return {@code true}, если красный диплом возможен
+     * Проверяет возможность получения красного диплома (прогноз).
+     * Если ВКР еще не сдана, оценивает шансы, предполагая, что все будущие оценки будут "отлично".
      */
     public boolean canGetRedDiploma() {
         if (semesters.isEmpty()) {
@@ -99,33 +84,31 @@ public class GradeBook {
 
         List<Grade> allGrades = semesters.stream()
                 .flatMap(s -> s.getGrades().stream())
+                .filter(g -> g.getType() == ControlType.EXAM || g.getType() == ControlType.DIFF_PASS)
                 .collect(Collectors.toList());
+
+        if (allGrades.isEmpty()) {
+            return false;
+        }
 
         if (allGrades.stream().anyMatch(g -> g.getValue().getVal() <= 3)) {
             return false;
         }
 
-        List<Grade> gradedSubjects = allGrades.stream()
-                .filter(g -> g.getType() == ControlType.EXAM
-                        || g.getType() == ControlType.DIFF_PASS)
-                .collect(Collectors.toList());
-
-        if (gradedSubjects.isEmpty()) {
-            return false;
+        int currentCount = allGrades.size();
+        if (currentCount > totalExpectedGrades) {
+            throw new IllegalStateException("Сдано предметов больше, чем предусмотрено планом!");
         }
 
-        long excellentCount = gradedSubjects.stream()
+        long currentExcellent = allGrades.stream()
                 .filter(g -> g.getValue() == GradeValue.EXCELLENT)
                 .count();
 
-        return (double) excellentCount / gradedSubjects.size() >= 0.75;
+        long maxPossibleExcellent = currentExcellent + (totalExpectedGrades - currentCount);
+
+        return (double) maxPossibleExcellent / totalExpectedGrades >= 0.75;
     }
 
-    /**
-     * Проверяет возможность получения повышенной стипендии в текущем семестре.
-     *
-     * @return {@code true}, если стипендия положена
-     */
     public boolean canGetIncreasedScholarship() {
         if (semesters.isEmpty()) {
             return false;
