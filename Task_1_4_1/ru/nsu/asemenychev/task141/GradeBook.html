@@ -119,10 +119,14 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-last">Description</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#addSemester(ru.nsu.asemenychev.task141.Semester)" class="member-name-link">addSemester</a><wbr>(<a href="Semester.html" title="class in ru.nsu.asemenychev.task141">Semester</a>&nbsp;semester)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Добавляет информацию о завершенном семестре в зачетную книжку.</div>
+</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#canGetIncreasedScholarship()" class="member-name-link">canGetIncreasedScholarship</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Проверяет возможность получения повышенной стипендии в текущем семестре.</div>
+</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#canGetRedDiploma()" class="member-name-link">canGetRedDiploma</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
@@ -130,10 +134,14 @@ loadScripts(document, 'script');</script>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#canTransferToBudget()" class="member-name-link">canTransferToBudget</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Проверяет возможность перевода с платной формы на бюджетную.</div>
+</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>double</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getCurrentAverage()" class="member-name-link">getCurrentAverage</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Вычисляет текущий средний балл за все время обучения.</div>
+</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setPaidTuition(boolean)" class="member-name-link">setPaidTuition</a><wbr>(boolean&nbsp;paid)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
@@ -183,6 +191,11 @@ loadScripts(document, 'script');</script>
 <h3>addSemester</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">addSemester</span><wbr><span class="parameters">(<a href="Semester.html" title="class in ru.nsu.asemenychev.task141">Semester</a>&nbsp;semester)</span></div>
+<div class="block">Добавляет информацию о завершенном семестре в зачетную книжку.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>semester</code> - добавляемый семестр</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -207,6 +220,11 @@ loadScripts(document, 'script');</script>
 <h3>getCurrentAverage</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">double</span>&nbsp;<span class="element-name">getCurrentAverage</span>()</div>
+<div class="block">Вычисляет текущий средний балл за все время обучения.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>средний балл (0.0, если оценок нет)</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -215,6 +233,12 @@ loadScripts(document, 'script');</script>
 <h3>canTransferToBudget</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">canTransferToBudget</span>()</div>
+<div class="block">Проверяет возможность перевода с платной формы на бюджетную.
+Условие: отсутствие троек на экзаменах за последние две сессии.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd><code>true</code>, если перевод возможен</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -233,6 +257,12 @@ loadScripts(document, 'script');</script>
 <h3>canGetIncreasedScholarship</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">canGetIncreasedScholarship</span>()</div>
+<div class="block">Проверяет возможность получения повышенной стипендии в текущем семестре.
+Условие: отсутствие троек в текущем семестре и средний балл не ниже 4.5.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd><code>true</code>, если стипендия положена</dd>
+</dl>
 </div>
 </section>
 </li>
