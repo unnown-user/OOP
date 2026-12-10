@@ -114,8 +114,11 @@ class MarkdownTest {
         assertEquals(list1, list1);
         assertNotEquals(list1, null);
         assertNotEquals(list1, new Text("A"));
-        assertNotEquals(list1, new ListBlock.Builder().ordered(false).addItem(new Text("A")).build());
-        assertNotEquals(list1, new ListBlock.Builder().ordered(true).addItem(new Text("B")).build());
-        assertEquals(list1.hashCode(), new ListBlock.Builder().ordered(true).addItem(new Text("A")).build().hashCode());
+        assertNotEquals(list1,
+                new ListBlock.Builder().ordered(false).addItem(new Text("A")).build());
+        assertNotEquals(list1,
+                new ListBlock.Builder().ordered(true).addItem(new Text("B")).build());
+        assertEquals(list1.hashCode(),
+                new ListBlock.Builder().ordered(true).addItem(new Text("A")).build().hashCode());
     }
 }
