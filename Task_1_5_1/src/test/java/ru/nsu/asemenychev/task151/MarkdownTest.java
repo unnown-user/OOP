@@ -81,4 +81,41 @@ class MarkdownTest {
         Element complexQuote = new Quote(new Link("Click", "url"));
         assertEquals("> [Click](url)", complexQuote.serialize());
     }
+
+    @Test
+    void testCoverageForEqualsAndHashCode() {
+        Text text = new Text("Java");
+        assertEquals("Java", text.toString());
+
+        Link link1 = new Link("A", "B");
+        assertEquals(link1, link1);
+        assertNotEquals(link1, null);
+        assertNotEquals(link1, new Text("A"));
+        assertNotEquals(link1, new Link("C", "B"));
+        assertNotEquals(link1, new Link("A", "C"));
+        assertEquals(link1.hashCode(), new Link("A", "B").hashCode());
+
+        Header header1 = new Header(1, new Text("A"));
+        assertEquals(header1, header1);
+        assertNotEquals(header1, null);
+        assertNotEquals(header1, new Text("A"));
+        assertNotEquals(header1, new Header(2, new Text("A")));
+        assertNotEquals(header1, new Header(1, new Text("B")));
+        assertEquals(header1.hashCode(), new Header(1, new Text("A")).hashCode());
+
+        Quote quote1 = new Quote(new Text("A"));
+        assertEquals(quote1, quote1);
+        assertNotEquals(quote1, null);
+        assertNotEquals(quote1, new Text("A"));
+        assertNotEquals(quote1, new Quote(new Text("B")));
+        assertEquals(quote1.hashCode(), new Quote(new Text("A")).hashCode());
+
+        ListBlock list1 = new ListBlock.Builder().ordered(true).addItem(new Text("A")).build();
+        assertEquals(list1, list1);
+        assertNotEquals(list1, null);
+        assertNotEquals(list1, new Text("A"));
+        assertNotEquals(list1, new ListBlock.Builder().ordered(false).addItem(new Text("A")).build());
+        assertNotEquals(list1, new ListBlock.Builder().ordered(true).addItem(new Text("B")).build());
+        assertEquals(list1.hashCode(), new ListBlock.Builder().ordered(true).addItem(new Text("A")).build().hashCode());
+    }
 }
