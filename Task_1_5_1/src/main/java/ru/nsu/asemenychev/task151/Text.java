@@ -44,6 +44,7 @@ public class Text extends Element {
         public Bold(String text) {
             super(text);
         }
+
         @Override public String serialize() {
             return "**" + text + "**";
         }
@@ -54,6 +55,7 @@ public class Text extends Element {
         public Italic(String text) {
             super(text);
         }
+
         @Override public String serialize() {
             return "*" + text + "*";
         }
@@ -64,6 +66,7 @@ public class Text extends Element {
         public Strikethrough(String text) {
             super(text);
         }
+
         @Override public String serialize() {
             return "~~" + text + "~~";
         }
@@ -74,6 +77,7 @@ public class Text extends Element {
         public Code(String text) {
             super(text);
         }
+
         @Override public String serialize() {
             return "`" + text + "`";
         }

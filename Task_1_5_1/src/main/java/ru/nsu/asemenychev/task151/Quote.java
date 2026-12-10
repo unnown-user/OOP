@@ -9,6 +9,8 @@ public class Quote extends Element {
     private final Element content;
 
     /**
+     * Создает цитату.
+     *
      * @param content содержимое цитаты
      */
     public Quote(Element content) {

@@ -10,6 +10,8 @@ public class Header extends Element {
     private final Element content;
 
     /**
+     * Создает заголовок.
+     *
      * @param level уровень заголовка (от 1 до 6)
      * @param content содержимое заголовка
      */

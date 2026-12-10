@@ -10,6 +10,8 @@ public class Link extends Element {
     private final String url;
 
     /**
+     * Создает ссылку.
+     *
      * @param text отображаемый текст
      * @param url адрес ссылки
      */

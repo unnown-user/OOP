@@ -54,7 +54,9 @@ public class ListBlock extends Element {
         private final List<Element> items = new ArrayList<>();
 
         /**
-         * @param ordered true для нумерованного списка
+         * Устанавливает тип списка (маркированный или нумерованный).
+         *
+         * @param ordered {@code true} для нумерованного списка
          * @return текущий билдер
          */
         public Builder ordered(boolean ordered) {
@@ -63,6 +65,8 @@ public class ListBlock extends Element {
         }
 
         /**
+         * Добавляет элемент в список.
+         *
          * @param item элемент списка
          * @return текущий билдер
          */
@@ -72,6 +76,8 @@ public class ListBlock extends Element {
         }
 
         /**
+         * Создает готовый объект списка.
+         *
          * @return готовый список
          */
         public ListBlock build() {
