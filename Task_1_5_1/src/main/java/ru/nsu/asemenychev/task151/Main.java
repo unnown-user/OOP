@@ -1,17 +1,38 @@
 package ru.nsu.asemenychev.task151;
 
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
+/**
+ * Демонстрация работы генератора Markdown.
+ */
 public class Main {
-    static void main() {
-        //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-        // to see how IntelliJ IDEA suggests fixing it.
-        IO.println(String.format("Hello and welcome!"));
 
-        for (int i = 1; i <= 5; i++) {
-            //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-            // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-            IO.println("i = " + i);
-        }
+    /**
+     * Точка входа.
+     *
+     * @param args аргументы командной строки
+     */
+    public static void main(String[] args) {
+        Header header = new Header(1, new Text("Документ №2"));
+        System.out.println(header.serialize());
+        System.out.println();
+
+        System.out.println(new Text("Это текст с ").serialize());
+        System.out.println(new Text.Bold("жирным шрифтом").serialize());
+        System.out.println(new Text(" и ").serialize());
+        System.out.println(new Text.Italic("курсивом").serialize());
+        System.out.println(new Text(".").serialize());
+        System.out.println();
+
+        ListBlock list = new ListBlock.Builder()
+                .ordered(false)
+                .addItem(new Text("Первый пункт"))
+                .addItem(new Text.Bold("Второй пункт"))
+                .addItem(new Link("Третий пункт - ссылка на репозиторий",
+                        "https://github.com/unnown-user/OOP"))
+                .build();
+        System.out.println(list.serialize());
+        System.out.println();
+
+        Quote quote = new Quote(new Text("Цитата."));
+        System.out.println(quote.serialize());
     }
 }
