@@ -68,4 +68,22 @@ class TextTest {
         assertEquals(new Text.Bold("A").hashCode(), new Text.Bold("A").hashCode());
         assertNotEquals(new Text.Bold("A").hashCode(), new Text.Bold("B").hashCode());
     }
+
+    @Test
+    void testStrikethroughWithNestedElement() {
+        Element nestedStrike = new Text.Strikethrough(new Text.Italic("text"));
+        assertEquals("~~*text*~~", nestedStrike.serialize());
+    }
+
+    @Test
+    void testCodeWithNestedElement() {
+        Element nestedCode = new Text.Code(new Text.Bold("text"));
+        assertEquals("`**text**`", nestedCode.serialize());
+    }
+
+    @Test
+    void testItalicWithNestedElement() {
+        Element nestedItalic = new Text.Italic(new Text.Code("text"));
+        assertEquals("*`text`*", nestedItalic.serialize());
+    }
 }
