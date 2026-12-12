@@ -33,8 +33,12 @@ public class Text extends Element {
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) return true;
-        if (o == null || getClass() != o.getClass()) return false;
+        if (this == o) {
+            return true;
+        }
+        if (o == null || getClass() != o.getClass()) {
+            return false;
+        }
         Text text = (Text) o;
         return Objects.equals(content.serialize(), text.content.serialize());
     }
@@ -44,17 +48,34 @@ public class Text extends Element {
         return Objects.hash(content.serialize());
     }
 
-    /** Внутренний класс для хранения чистой строки (чтобы не было рекурсии). */
+    /**
+     * Внутренний класс для хранения чистой строки (чтобы не было рекурсии).
+     */
     private static class TextImpl extends Element {
         private final String text;
-        TextImpl(String text) { this.text = text; }
-        @Override public String serialize() { return text; }
+
+        TextImpl(String text) {
+            this.text = text;
+        }
+
+        @Override
+        public String serialize() {
+            return text;
+        }
     }
 
-    /** Жирный текст. */
+    /**
+     * Жирный текст.
+     */
     public static class Bold extends Text {
-        public Bold(String text) { super(text); }
-        public Bold(Element content) { super(content); }
+        public Bold(String text) {
+            super(text);
+        }
+
+        public Bold(Element content) {
+            super(content);
+        }
+
         @Override
         public String serialize() {
             String s = content.serialize();
@@ -62,10 +83,18 @@ public class Text extends Element {
         }
     }
 
-    /** Курсив. */
+    /**
+     * Курсив.
+     */
     public static class Italic extends Text {
-        public Italic(String text) { super(text); }
-        public Italic(Element content) { super(content); }
+        public Italic(String text) {
+            super(text);
+        }
+
+        public Italic(Element content) {
+            super(content);
+        }
+
         @Override
         public String serialize() {
             String s = content.serialize();
@@ -73,10 +102,18 @@ public class Text extends Element {
         }
     }
 
-    /** Зачеркнутый текст. */
+    /**
+     * Зачеркнутый текст.
+     */
     public static class Strikethrough extends Text {
-        public Strikethrough(String text) { super(text); }
-        public Strikethrough(Element content) { super(content); }
+        public Strikethrough(String text) {
+            super(text);
+        }
+
+        public Strikethrough(Element content) {
+            super(content);
+        }
+
         @Override
         public String serialize() {
             String s = content.serialize();
@@ -84,10 +121,18 @@ public class Text extends Element {
         }
     }
 
-    /** Однострочный код. */
+    /**
+     * Однострочный код.
+     */
     public static class Code extends Text {
-        public Code(String text) { super(text); }
-        public Code(Element content) { super(content); }
+        public Code(String text) {
+            super(text);
+        }
+
+        public Code(Element content) {
+            super(content);
+        }
+
         @Override
         public String serialize() {
             String s = content.serialize();
