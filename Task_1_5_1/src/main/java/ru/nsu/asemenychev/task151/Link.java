@@ -13,7 +13,7 @@ public class Link extends Element {
      * Создает ссылку.
      *
      * @param text отображаемый текст
-     * @param url адрес ссылки
+     * @param url  адрес ссылки
      */
     public Link(String text, String url) {
         this.text = text;
@@ -22,7 +22,39 @@ public class Link extends Element {
 
     @Override
     public String serialize() {
-        return "[" + text + "](" + url + ")";
+        return "[" + escapeText(text) + "](" + formatUrl(url) + ")";
+    }
+
+    /**
+     * Экранирует символы, ломающие разметку ссылки в тексте.
+     *
+     * @param s исходный текст
+     * @return экранированный текст
+     */
+    private static String escapeText(String s) {
+        if (s == null) {
+            return "";
+        }
+        return s.replace("\\", "\\\\")
+                .replace("[", "\\[")
+                .replace("]", "\\]");
+    }
+
+    /**
+     * Оборачивает URL в угловые скобки, если он содержит символы,
+     * недопустимые в "голом" виде (пробелы, скобки).
+     *
+     * @param url исходный URL
+     * @return безопасное представление URL
+     */
+    private static String formatUrl(String url) {
+        if (url == null) {
+            return "";
+        }
+        if (url.contains(" ") || url.contains("(") || url.contains(")")) {
+            return "<" + url.replace(">", "%3E") + ">";
+        }
+        return url;
     }
 
     @Override
